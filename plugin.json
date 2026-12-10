@@ -1,0 +1,1 @@
+{"name": "agent-harness", "description": "Use when a task is complex or has separable parts. Calls the agent-harness tools to delegate subtasks to Claude and Gemini models (plan, cross-check, execute in parallel, report)."}
