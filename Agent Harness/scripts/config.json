@@ -1,0 +1,97 @@
+{
+  "max_parallel": 4,
+  "max_tasks_per_call": 8,
+  "max_steps_per_pipeline": 12,
+  "timeout_seconds": 600,
+  "max_depth": 2,
+  "max_output_chars": 50000,
+  "runs_dir": "runs",
+  "allowed_roots": [
+    "C:/Users/KHANHS/Desktop/Agent Harness"
+  ],
+  "claude": {
+    "command": "C:/Users/KHANHS/.local/bin/claude.exe",
+    "read_only_permission_mode": "plan",
+    "write_permission_mode": "acceptEdits",
+    "max_budget_usd": null
+  },
+  "agy": {
+    "command": "C:/Users/KHANHS/AppData/Local/agy/bin/agy.exe",
+    "read_only_flags": [
+      "--mode",
+      "plan"
+    ],
+    "write_flags": [],
+    "print_timeout": "600s"
+  },
+  "models": {
+    "opus": {
+      "provider": "claude",
+      "id": "opus",
+      "effort": "medium",
+      "family": "claude"
+    },
+    "sonnet": {
+      "provider": "claude",
+      "id": "sonnet",
+      "effort": "medium",
+      "family": "claude"
+    },
+    "haiku": {
+      "provider": "claude",
+      "id": "haiku",
+      "effort": "medium",
+      "family": "claude"
+    },
+    "neon": {
+      "provider": "agy",
+      "id": "gemini-4-neon",
+      "family": "gemini",
+      "effort": "medium"
+    },
+    "carbon": {
+      "provider": "agy",
+      "id": "gemini-4-carbon",
+      "family": "gemini",
+      "effort": "medium"
+    }
+  },
+  "roles": {
+    "plan": [
+      "opus",
+      "neon"
+    ],
+    "review": [
+      "neon",
+      "opus"
+    ],
+    "deep_execute": [
+      "neon",
+      "opus"
+    ],
+    "execute": [
+      "carbon",
+      "sonnet"
+    ],
+    "research": [
+      "sonnet",
+      "carbon"
+    ],
+    "write": [
+      "sonnet",
+      "carbon"
+    ],
+    "light": [
+      "haiku",
+      "carbon"
+    ]
+  },
+  "read_only_roles": [
+    "plan",
+    "review",
+    "research",
+    "write"
+  ],
+  "verify": true,
+  "max_rework_rounds": 1
+}
